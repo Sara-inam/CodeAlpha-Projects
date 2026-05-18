@@ -1,0 +1,215 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+
+  background: #050816;
+}
+
+/* 🌌 CYBER GRID BACKGROUND */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.4;
+}
+
+/* NEON ORBS */
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 20%, #7f5af0, transparent 40%),
+    radial-gradient(circle at 80% 80%, #2cb67d, transparent 40%),
+    radial-gradient(circle at 50% 50%, #ff3cac, transparent 50%);
+  filter: blur(90px);
+  animation: floatBg 10s infinite alternate;
+}
+
+@keyframes floatBg {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+/* 🧊 MAIN GLASS CYBER CARD */
+.game-card {
+  position: relative;
+  width: 480px;
+  padding: 30px;
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(30px);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  box-shadow:
+    0 0 30px rgba(127, 90, 240, 0.4),
+    0 0 60px rgba(44, 182, 125, 0.2);
+
+  text-align: center;
+
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0% { transform: translateY(0px) rotateX(0deg); }
+  50% { transform: translateY(-15px) rotateX(5deg); }
+  100% { transform: translateY(0px); }
+}
+
+/* 🔥 TITLE */
+h1 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #fff;
+
+  text-shadow:
+    0 0 10px #7f5af0,
+    0 0 20px #2cb67d;
+}
+
+/* 😃 FACE */
+#hangman-stage {
+  font-size: 80px;
+  margin: 10px 0;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* 📂 INFO BOX */
+.info-box {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.info-box p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+/* WORD */
+#wordDisplay {
+  font-size: 34px;
+  letter-spacing: 10px;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+/* ATTEMPTS */
+.attempts {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+#attempts {
+  color: #2cb67d;
+  font-weight: bold;
+}
+
+/* 🎮 INPUT AREA */
+.input-box {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* INPUT */
+input {
+  width: 120px;
+  height: 55px;
+  border-radius: 12px;
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  background: rgba(255,255,255,0.07);
+  color: white;
+
+  text-align: center;
+  font-size: 20px;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #7f5af0;
+  box-shadow: 0 0 15px #7f5af0;
+  transform: scale(1.05);
+}
+
+/* BUTTON */
+button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #7f5af0, #2cb67d);
+
+  color: white;
+  font-weight: bold;
+
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px #7f5af0;
+}
+
+/* MESSAGE */
+#message {
+  margin-top: 15px;
+  font-size: 18px;
+  min-height: 25px;
+}
+
+/* RESTART */
+.restart-btn {
+  margin-top: 15px;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 500px) {
+  .game-card {
+    width: 92%;
+    padding: 20px;
+  }
+
+  #wordDisplay {
+    font-size: 24px;
+  }
+
+  input {
+    width: 90px;
+  }
+}
